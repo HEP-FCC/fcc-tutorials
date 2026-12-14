@@ -76,10 +76,10 @@ for sample in wzp8_ee_mumuH_Hbb_ecm240 p8_ee_ZZ_mumubb_ecm240 p8_ee_WW_mumu_ecm2
 done
 ```
 
-Download the scripts for both parts and their supporting files into the same working directory. They are adapted from the [LiveSoftwareTutorials FCC-ee analysis](https://github.com/HEP-FCC/LiveSoftwareTutorials/tree/main/Analysis/ee), with fixed selections and a common normalisation.
+Download the scripts and the C++ helper for both parts from the [FCCAnalyses tutorial directory](https://github.com/HEP-FCC/FCCAnalyses/tree/master/tutorials/3-1-higgs-analysis) into the same working directory. They are adapted from the [LiveSoftwareTutorials FCC-ee analysis](https://github.com/HEP-FCC/LiveSoftwareTutorials/tree/main/Analysis/ee), with fixed selections and a common normalisation.
 
 ```bash
-script_base=https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis
+script_base=https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis
 for file in histmaker_recoil.py plots_recoil.py treemaker_flavor.py selection_flavor.py plots_flavor.py functions.h; do
     wget -O "$file" "$script_base/$file"
 done
@@ -89,13 +89,13 @@ Below a breakdown of their usage is shown:
 
 | Part | Files | Output |
 |---|---|---|
-| I: direct histograms | [histmaker_recoil.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/histmaker_recoil.py) | `outputs/recoil/` |
-| I: plots | [plots_recoil.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/plots_recoil.py) | `outputs/plots/recoil/` |
-| II: reduced ntuple | [treemaker_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/treemaker_flavor.py) | `outputs/flavor/stage1/` |
-| II: selections and histograms | [selection_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/selection_flavor.py) | `outputs/flavor/stage2/` |
-| II: plots | [plots_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/plots_flavor.py) | `outputs/plots/flavor/` |
+| I: direct histograms | [histmaker_recoil.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/histmaker_recoil.py) | `outputs/recoil/` |
+| I: plots | [plots_recoil.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/plots_recoil.py) | `outputs/plots/recoil/` |
+| II: reduced ntuple | [treemaker_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/treemaker_flavor.py) | `outputs/flavor/stage1/` |
+| II: selections and histograms | [selection_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/selection_flavor.py) | `outputs/flavor/stage2/` |
+| II: plots | [plots_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/plots_flavor.py) | `outputs/plots/flavor/` |
 
-The scripts use the accompanying [functions.h](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/functions.h) for muon isolation and Z-candidate building.
+The scripts use the accompanying [functions.h](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/functions.h) for muon isolation and Z-candidate building.
 
 ## Part I — Recoil mass with a histmaker
 
@@ -106,7 +106,7 @@ histmaker_recoil.py: EDM4hep → muon selection → Z candidate → recoil selec
 plots_recoil.py:     histograms → plots
 ```
 
-[histmaker_recoil.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/histmaker_recoil.py) reconstructs the muons, applies every selection, and writes histograms to `outputs/recoil/`. [plots_recoil.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/plots_recoil.py) then writes PDF plots to `outputs/plots/recoil/`, showing the dimuon mass, dimuon momentum, and recoil mass after all cuts.
+[histmaker_recoil.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/histmaker_recoil.py) reconstructs the muons, applies every selection, and writes histograms to `outputs/recoil/`. [plots_recoil.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/plots_recoil.py) then writes PDF plots to `outputs/plots/recoil/`, showing the dimuon mass, dimuon momentum, and recoil mass after all cuts.
 
 The following sections explain the supplied reconstruction steps, cuts, and plotting settings.
 
@@ -209,7 +209,7 @@ FCCAnalyses loads this header into ROOT so the graph can call its C++ helpers, i
 procDict = "FCCee_procDict_winter2023_IDEA.json"
 nCPUS = -1
 doScale = True
-intLumi = 10.6e6  # pb^-1 = 10.6 ab^-1
+intLumi = 10.8e6  # pb^-1 = 10.8 ab^-1
 ```
 
 `procDict` names the standard sample-metadata dictionary found through the FCCAnalyses environment. The values supplied in `processList` override its normalisation metadata for our three samples.
@@ -315,9 +315,9 @@ N_{\mathrm{expected}}=
 \,\sigma_{\mathrm{eff}}\,\mathcal{L}.
 $$
 
-Here $\sigma_{\mathrm{eff}}$ is the cross section for the generated final state and $\mathcal{L}$ is the integrated luminosity. We use the benchmark of $10.6\,\mathrm{ab}^{-1}$. This rescales the predicted yield; it does not increase the number of simulated events or reduce their relative statistical fluctuations.
+Here $\sigma_{\mathrm{eff}}$ is the cross section for the generated final state and $\mathcal{L}$ is the integrated luminosity. We use the benchmark of $10.8\,\mathrm{ab}^{-1}$. This rescales the predicted yield; it does not increase the number of simulated events or reduce their relative statistical fluctuations.
 
-The histmaker already scales its output to 10.6 ab⁻¹. `plots_recoil.py` uses a scale factor of one and the matching luminosity label, preserving that normalisation.
+The histmaker already scales its output to 10.8 ab⁻¹. `plots_recoil.py` uses a scale factor of one and the matching luminosity label, preserving that normalisation.
 
 ### Run Part I
 
@@ -347,7 +347,7 @@ The signal and backgrounds remain the same as in Part I. Reconstruction of the m
 ### Stage 1: reconstruct candidates and save observables
 
 #### The Analysis class interface
-[treemaker_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/) creates an FCCAnalyses `Analysis` object and uses its three methods:
+[treemaker_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/treemaker_flavor.py) creates an FCCAnalyses `Analysis` object and uses its three methods:
 
 | Method | Role |
 |---|---|
@@ -504,7 +504,7 @@ FCCAnalyses also writes the processed-event metadata needed to preserve the loos
 
 ### Stage 2: apply selections and fill histograms
 
-Open [selection_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/selection_flavor.py). `fccanalysis final` reads its configuration to select events from the saved ntuples and fill histograms. It reuses the reconstructed quantities, so it does not rerun clustering or the network.
+Open [selection_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/selection_flavor.py). `fccanalysis final` reads its configuration to select events from the saved ntuples and fill histograms. It reuses the reconstructed quantities, so it does not rerun clustering or the network.
 
 #### Apply the supplied cumulative cuts
 
@@ -555,7 +555,7 @@ wzp8_ee_mumuH_Hbb_ecm240_sel4_btag_histo.root
 
 ### Stage 3: produce the plots
 
-[plots_flavor.py](https://raw.githubusercontent.com/HEP-FCC/fcc-tutorials/main/3-analysis/3-1-higgs-analysis/plots_flavor.py) connects the histogram outputs to the plotting command:
+[plots_flavor.py](https://raw.githubusercontent.com/HEP-FCC/FCCAnalyses/master/tutorials/3-1-higgs-analysis/plots_flavor.py) connects the histogram outputs to the plotting command:
 
 ```python
 inputDir = "outputs/flavor/stage2/"
