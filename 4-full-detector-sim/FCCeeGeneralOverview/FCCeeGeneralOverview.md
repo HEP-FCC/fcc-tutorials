@@ -8,7 +8,7 @@ Brieuc Francois, Juraj Smiesko, Reza Jafari Seyedabad
 :::
 % contributors:end
 
-<!-- This version has been prepared for the tutorial at the Second US FCC Workshop (2024): https://indico.mit.edu/event/876/contributions/2893/ -->
+% This version has been prepared for the tutorial at the Second US FCC Workshop (2024): https://indico.mit.edu/event/876/contributions/2893/ 
 
 Welcome to this general overview of the FCC-ee Full Simulation. This tutorial
 aims at showing you how to run the state of the art full simulation of the
@@ -22,7 +22,7 @@ variable. This tutorial should work on any machine with `cvmfs` access and
 running an operating system supported by Key4hep (AlmaLinux/RockyLinux/RHEL 9
 and Ubuntu 24.04).
 
-<!-- Click on the k4geo link, show and explain the different existing CLD versions (the one starting by FCCee are legacy for reproducibility, the useful ones are CLD_...) and where they are documented -->
+% Click on the k4geo link, show and explain the different existing CLD versions (the one starting by FCCee are legacy for reproducibility, the useful ones are CLD_...) and where they are documented 
 
 So, let's start playing with Full Sim!
 
@@ -54,7 +54,7 @@ and produce ourselves the Higgs recoil mass.
 Let's first run the CLD Geant4 simulation, through ddsim, for some
 $e^{+}e^{-} \to Z(\mu\mu)H(\text{inclusive})$ events, taken from the generation
 used for Delphes simulation.
-<!-- /eos/experiment/fcc/ee/generation/stdhep/wzp6_ee_mumuH_ecm240/events_057189088.stdhep.gz -->
+% /eos/experiment/fcc/ee/generation/stdhep/wzp6_ee_mumuH_ecm240/events_057189088.stdhep.gz
 
 ```bash
 # get the CLD config repository
@@ -80,14 +80,14 @@ sed -i "s/DEBUG/INFO/" CLDReconstruction.py
 k4run CLDReconstruction.py --inputFiles wzp6_ee_mumuH_ecm240_CLD_SIM.root --outputBasename wzp6_ee_mumuH_ecm240_CLD --num-events -1
 # Do not forget to modify the geoservice.detectors variable if you do not use the central detector
 ```
-<!-- takes 1m40s -->
+% takes 1m40s
 
 This created an edm4hep ROOT file with a bunch of new DIGI/RECO level collections, including `edm4hep::ReconstructedParticle` from Particle Flow (PandoraPFA). You can inspect the ROOT file content with
 
 ```
 podio-dump wzp6_ee_mumuH_ecm240_CLD_REC.edm4hep.root
 ```
-<!-- Explain a bit the rootfile content -->
+% Explain a bit the rootfile content
 
 A detailed documentation on the collection content still has to be written.
 
@@ -97,7 +97,7 @@ NB: this step also produces a file named `wzp6_ee_mumuH_ecm240_CLD_aida.root` wh
 
 Let's now use the reconstructed sample to produce some physics quantities. As an example, we will plot the Higgs recoil mass using the Python bindings of [PODIO](https://github.com/key4hep/key4hep-tutorials/blob/main/edm4hep_analysis/edm4hep_api_intro.md#reading-edm4hep-files). The following very simple script already does a decent job:
 
-<!-- Explain a bit the script -->
+% Explain a bit the script
 ```python
 import sys
 from podio import root_io
@@ -160,27 +160,25 @@ int plot_recoil_mass(std::string input_file_path) {
   return 0;
 }
 ```
-<!--
-Let's get a similar sample but with more stat:
-```
-cd ../../fcc-tutorials/4-full-detector-sim/FCCeeGeneralOverview/
-wget https://fccsw.web.cern.ch/fccsw/tutorials/MIT2024/wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root
-```
-and produce the simple Higgs recoil mass plot in Python:
-``` 
-python plot_recoil_mass.py wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root
-display recoil_mass.png
-```
-
-or in C++ with the ROOT interpreter:
-```
-root -b
-.L plot_recoil_mass.C
-plot_recoil_mass("wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root")
-.q
-display recoil_mass.png
-```
--->
+% Let's get a similar sample but with more stat:
+% ```
+% cd ../../fcc-tutorials/4-full-detector-sim/FCCeeGeneralOverview/
+% wget https://fccsw.web.cern.ch/fccsw/tutorials/MIT2024/wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root
+% ```
+% and produce the simple Higgs recoil mass plot in Python:
+% ```
+% python plot_recoil_mass.py wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root
+% display recoil_mass.png
+% ```
+%
+% or in C++ with the ROOT interpreter:
+% ```
+% root -b
+% .L plot_recoil_mass.C
+% plot_recoil_mass("wzp6_ee_mumuH_ecm240_CLD_RECO_moreStat.root")
+% .q
+% display recoil_mass.png
+% ```
 
 To produce the Higgs recoil mass plot, copy the content of the above code in a file and run it.
 
@@ -291,26 +289,24 @@ The cluster energy distribution will show you that, to accommodate the change to
 This is typically done by experts but a central recipe is being prepared for this.
 
 
-<!--
-And to accomodate this change, we have to update the sampling fraction in the steering file:
-
-```
-vim run_ALLEGRO_RECO.py
-# comment out line 105 and uncomment line 106
-```
-The derivation of new sampling fractions upon geometry change is out of scope for this tutorial.
-
-Let's now re-run the simulation with the modified detector:
-```bash
-ddsim --enableGun --gun.distribution uniform --gun.energy "10*GeV" --gun.particle e- --gun.thetaMin "55*degree" --gun.thetaMax "125*degree"  --numberOfEvents 100 --outputFile electron_gun_10GeV_ALLEGRO_LKr_SIM.root --random.enableEventSeed --random.seed 42 --compactFile $K4GEO/FCCee/ALLEGRO/compact/ALLEGRO_o1_v02/ALLEGRO_o1_v02.xml
-k4run run_ALLEGRO_RECO.py --EventDataSvc.input="electron_gun_10GeV_ALLEGRO_LKr_SIM.root" --out.filename="electron_gun_10GeV_ALLEGRO_LKr_RECO.root"
-python plot_calo_energy_resolution.py electron_gun_10GeV_ALLEGRO_LKr_RECO.root
-display electron_gun_10GeV_ALLEGRO_LKr_RECO_clusterEnergyResolution.png
-```
-
-See how the energy resolution improved with LKr. NB: here the MVA calibration should be retrainned to achieve good performance.
-
--->
+% And to accomodate this change, we have to update the sampling fraction in the steering file:
+%
+% ```
+% vim run_ALLEGRO_RECO.py
+% # comment out line 105 and uncomment line 106
+% ```
+% The derivation of new sampling fractions upon geometry change is out of scope for this tutorial.
+%
+% Let's now re-run the simulation with the modified detector:
+% ```bash
+% ddsim --enableGun --gun.distribution uniform --gun.energy "10*GeV" --gun.particle e- --gun.thetaMin "55*degree" --gun.thetaMax "125*degree"  --numberOfEvents 100 --outputFile electron_gun_10GeV_ALLEGRO_LKr_SIM.root --random.enableEventSeed --random.seed 42 --compactFile $K4GEO/FCCee/ALLEGRO/compact/ALLEGRO_o1_v02/ALLEGRO_o1_v02.xml
+% k4run run_ALLEGRO_RECO.py --EventDataSvc.input="electron_gun_10GeV_ALLEGRO_LKr_SIM.root" --out.filename="electron_gun_10GeV_ALLEGRO_LKr_RECO.root"
+% python plot_calo_energy_resolution.py electron_gun_10GeV_ALLEGRO_LKr_RECO.root
+% display electron_gun_10GeV_ALLEGRO_LKr_RECO_clusterEnergyResolution.png
+% ```
+%
+% See how the energy resolution improved with LKr. NB: here the MVA calibration should be retrainned to achieve good performance.
+%
 
 
 ## Towards IDEA tracking with the detailed Drift Chamber
@@ -337,15 +333,13 @@ wget --no-clobber https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/IDEA/DataA
 k4run $FCCCONFIG/FullSim/IDEA/IDEA_o1_v03/run_digi_reco.py
 ```
 
-<!--
-```bash
-# if you did not follow the entire tutorial sequencially, you have to do the following first
-# git clone https://github.com/HEP-FCC/fcc-tutorials
-# cd fcc-tutorials/4-full-detector-sim/FCCeeGeneralOverview/
-ddsim --enableGun --gun.distribution uniform --gun.energy "10*GeV" --gun.particle e- --numberOfEvents 100 --outputFile electron_gun_10GeV_IDEA_SIM.root --random.enableEventSeed --random.seed 42 --compactFile $K4GEO/FCCee/IDEA/compact/IDEA_o1_v02/IDEA_o1_v02.xml
-k4run run_IDEA_DIGI.py --EventDataSvc.input="electron_gun_10GeV_IDEA_SIM.root" --out.filename="electron_gun_10GeV_IDEA_DIGI.root"
-```
--->
+% ```bash
+% # if you did not follow the entire tutorial sequencially, you have to do the following first
+% # git clone https://github.com/HEP-FCC/fcc-tutorials
+% # cd fcc-tutorials/4-full-detector-sim/FCCeeGeneralOverview/
+% ddsim --enableGun --gun.distribution uniform --gun.energy "10*GeV" --gun.particle e- --numberOfEvents 100 --outputFile electron_gun_10GeV_IDEA_SIM.root --random.enableEventSeed --random.seed 42 --compactFile $K4GEO/FCCee/IDEA/compact/IDEA_o1_v02/IDEA_o1_v02.xml
+% k4run run_IDEA_DIGI.py --EventDataSvc.input="electron_gun_10GeV_IDEA_SIM.root" --out.filename="electron_gun_10GeV_IDEA_DIGI.root"
+% ```
 
 The following collections are the one to use for tracking:
 ```
