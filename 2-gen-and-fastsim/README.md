@@ -1,12 +1,12 @@
 # Generation and Fast Simulation
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Valentin Volkl, Juraj Smiesko, Clement Helsens, Gerardo Ganis, Xunwu Zuo
 :::
-<!-- contributors:end -->
+% contributors:end
 
 If you want to get started with generation and  analysis of fast-simulated
 events, you're at the right place.

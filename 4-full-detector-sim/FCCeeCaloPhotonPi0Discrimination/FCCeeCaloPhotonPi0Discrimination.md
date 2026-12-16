@@ -1,13 +1,13 @@
 
 # FCC-ee photon/pi0 discrimination using noble liquid calorimeter
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Clement Helsens, Juraj Smiesko, Brunella D'Anzi
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Learning Objectives
 :class: objectives

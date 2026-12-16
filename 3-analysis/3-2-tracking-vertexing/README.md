@@ -1,12 +1,12 @@
 # Beyond the Basics: Tracking and Vertexing
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 >
 > Original authors: Emmanuel Francois Perez, Clement Helsens

@@ -1,12 +1,12 @@
 # Developing FCCSW
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Valentin Volkl, Gerardo Ganis, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 Sooner rather than later you will find it necessary write code for FCCSW. These pages cover some software development topics  to remove any friction. 
 

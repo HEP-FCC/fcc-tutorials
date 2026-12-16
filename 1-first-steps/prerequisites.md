@@ -1,12 +1,12 @@
 # Pre-tutorial checklist
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Valentin Volkl, Gerardo Ganis, Juraj Smiesko, Brieuc Francois
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Learning Objectives
 :class: objectives

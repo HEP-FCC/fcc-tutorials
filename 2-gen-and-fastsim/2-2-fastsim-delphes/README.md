@@ -1,12 +1,12 @@
 # Getting Started with Fast Simulation in Delphes
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Clement Helsens, Valentin Volkl, Juraj Smiesko, Vasilisa, Aman Desai, Michele Selvaggi
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Learning Objectives
 :class: objectives

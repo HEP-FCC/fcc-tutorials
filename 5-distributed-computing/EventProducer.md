@@ -1,12 +1,12 @@
 # EventProducer
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Clement Helsens, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 The central production of events for FCC physics studies is done using the
 [EventProducer](https://github.com/HEP-FCC/EventProducer) framework.

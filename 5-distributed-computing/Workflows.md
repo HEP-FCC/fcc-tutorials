@@ -1,12 +1,12 @@
 # FCC DIRAC Example Workflows
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Gerardo Ganis, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 >
 > Original author: Gerardo Ganis

@@ -1,12 +1,12 @@
 # Distributed Computing
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Gerardo Ganis, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 
 This chapter covers two complementary approaches to large-scale event production for FCC analyses: `EventProducer` and `DIRAC`.
