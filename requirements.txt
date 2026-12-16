@@ -1,2 +1,2 @@
-# Jupyter Book 2 (MyST-MD based). Requires Node.js >= 18 on PATH.
-jupyter-book==2.1.6
+# Jupyter Book 2 (MyST-MD based). Requires Node.js >= 22 on PATH.
+jupyter-book==2.2.0

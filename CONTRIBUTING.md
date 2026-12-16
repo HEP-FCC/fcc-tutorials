@@ -73,7 +73,7 @@ by your OS is too old.
 
 The pages are built with [Jupyter Book 2](https://next.jupyterbook.org/),
 which is based on the [MyST-MD](https://mystmd.org/) engine and needs
-[Node.js](https://nodejs.org/) (version 18 or newer) available in your `PATH`.
+[Node.js](https://nodejs.org/) (version 22 or newer) available in your `PATH`.
 The static HTML site is generated with
 ```bash
 jupyter book build --html
