@@ -2,10 +2,10 @@
 
 import ROOT
 
-# The histmaker already scales the histograms to 10.6 ab^-1.
+# The histmaker already scales the histograms to 10.8 ab^-1.
 # This plotting interface multiplies by intLumi, so use a factor of one.
 intLumi = 1.0
-intLumiLabel = "L = 10.6 ab^{-1}"
+intLumiLabel = "L = 10.8 ab^{-1}"
 ana_tex = "e^{+}e^{-} #rightarrow ZH #rightarrow #mu^{+}#mu^{-}b#bar{b}"
 energy = 240.0
 collider = "FCC-ee"
