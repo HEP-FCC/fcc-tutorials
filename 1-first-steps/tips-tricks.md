@@ -1,12 +1,12 @@
 # Tips and tricks
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Valentin Volkl
 :::
-<!-- contributors:end -->
+% contributors:end
 
 ## Autocompletion using bash history
 

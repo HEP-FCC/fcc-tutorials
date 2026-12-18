@@ -1,12 +1,12 @@
 # Inspecting an FCC data file
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Valentin Volkl, Shehu AbdusSalam, Juraj Smiesko, Gerardo Ganis
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Learning Objectives
 :class: objectives

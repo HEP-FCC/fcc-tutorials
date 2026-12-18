@@ -1,12 +1,12 @@
 # CMake guide for the FCC software
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Joschka Lingemann, Valentin Volkl, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 ## Overview
 

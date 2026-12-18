@@ -1,12 +1,12 @@
 # Workflow 1: Ditau with KKMCee + Delphes
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Gerardo Ganis, Valentin Volkl, Juraj Smiesko
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Purpose
 :class: objectives

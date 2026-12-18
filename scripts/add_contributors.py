@@ -6,15 +6,19 @@ Insert a "Page contributors" block at the top of tutorial pages.
 Reads the git history of each Markdown page, compiles the contributor names, and inserts
 (or refreshes) a collapsible MyST admonition right after the page's H1 title:
 
-    <!-- contributors:start -->
+    % contributors:start
     :::{admonition} Page contributors
     :class: callout dropdown
 
     Name One, Name Two, ...
     :::
-    <!-- contributors:end -->
+    % contributors:end
 
-The HTML-comment markers make that the script replaces the existing block instead of adding a second one.
+The markers are MyST comments (lines starting with %), so they are not rendered
+on the page, and they let the script replace the existing block instead of
+adding a second one. Blocks still delimited by the former HTML-comment markers
+(<!-- contributors:start --> / <!-- contributors:end -->) are recognised and
+rewritten with the new markers.
 
 Usage:
     python3 scripts/add_contributors.py <file.md> [...]
@@ -29,9 +33,22 @@ from pathlib import Path
 
 GITHUB_HISTORY_URL = "https://github.com/HEP-FCC/fcc-tutorials/commits/main/{path}"
 
-# Delimit the location of the contributors admonition
-START_MARKER = "<!-- contributors:start -->"
-END_MARKER = "<!-- contributors:end -->"
+# Delimit the location of the contributors admonition. MyST comment lines
+# (starting with %) are dropped from the rendered page; HTML comments are not
+# always hidden by the book theme, so they are only matched for migration.
+START_MARKER = "% contributors:start"
+END_MARKER = "% contributors:end"
+LEGACY_START_MARKER = "<!-- contributors:start -->"
+LEGACY_END_MARKER = "<!-- contributors:end -->"
+
+# Existing block, delimited by the current or the legacy markers. MyST
+# comments are only recognised at the start of a line, hence the anchors.
+BLOCK_PATTERN = re.compile(
+    r"^(?:" + re.escape(START_MARKER) + "|" + re.escape(LEGACY_START_MARKER) + r")[ \t]*$"
+    r".*?"
+    r"^(?:" + re.escape(END_MARKER) + "|" + re.escape(LEGACY_END_MARKER) + r")[ \t]*$",
+    re.DOTALL | re.MULTILINE,
+)
 
 # Non-page Markdown files never given a contributors block. The top-level
 # README.md is excluded because index.md is a symlink to it.
@@ -127,9 +144,9 @@ def insert_block(content, block):
     """
     Replace an existing marked block, or insert after the first H1.
     """
-    if START_MARKER in content and END_MARKER in content:
-        pattern = re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER)
-        return re.sub(pattern, block, content, count=1, flags=re.DOTALL), None
+    if BLOCK_PATTERN.search(content):
+        # A function replacement keeps backslashes in names/URLs literal.
+        return BLOCK_PATTERN.sub(lambda _: block, content, count=1), None
 
     lines = content.splitlines(keepends=True)
     in_fence = False

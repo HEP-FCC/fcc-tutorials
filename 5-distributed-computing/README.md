@@ -1,12 +1,12 @@
 # Distributed Computing
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Gerardo Ganis, Juraj Smiesko, Michel Villanueva
 :::
-<!-- contributors:end -->
+% contributors:end
 
 
 This chapter covers the tools used to run FCC simulation and analysis at scale: `EventProducer` and `DIRAC`. 
@@ -23,20 +23,11 @@ Unless specified otherwise, in the remainder of this section the word `DIRAC` re
 
 The chapter closes with the `EventProducer` framework. It provides a lightweight and reproducible interface to define, submit, monitor, and manage centrally produced event samples. It integrates the different stages of the production chain from generator-level event creation to detector simulation and output handling.
 
+:::{toc} Contents
+:context: children
+:::
 
 [dirac]: https://dirac.readthedocs.io/en/latest/
 [ilcdirac]: https://iopscience.iop.org/article/10.1088/1742-6596/513/3/032077/meta
 [wikiclic]: https://twiki.cern.ch/twiki/bin/view/CLIC/DiracForUsers
 [wikiilc]: https://flcwiki.desy.de/ILCDirac
-
-```{eval-rst}
-.. toctree::
-    :maxdepth: 2
-    :caption: Contents:
-
-    ./Concepts.md
-    ./RegisteringToFccVO.md
-    ./Workflows.md
-    ./OutputStructure.md
-    ./EventProducer.md
-```

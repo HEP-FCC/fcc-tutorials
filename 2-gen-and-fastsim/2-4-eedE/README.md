@@ -1,6 +1,6 @@
 # EDM4hep Event Data Explorer: eedE
 
-<!-- contributors:start -->
+% contributors:start
 
 :::{admonition} Page contributors
 :class: callout dropdown
@@ -10,7 +10,7 @@ Xunwu Zuo
 Pablo Apausa
 :::
 
-<!-- contributors:end -->
+% contributors:end
 
 The following section explains the usage of [eedE (EDM4hep event data explorer)](https://key4hep.github.io/eede/release/index.html), a web-based tool for visualizing the structure of EDM4hep events.
 

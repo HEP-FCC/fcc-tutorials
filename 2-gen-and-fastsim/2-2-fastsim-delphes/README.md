@@ -1,12 +1,12 @@
 # Getting Started with Fast Simulation in Delphes
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Clement Helsens, Valentin Volkl, Juraj Smiesko, Vasilisa, Aman Desai, Michele Selvaggi
 :::
-<!-- contributors:end -->
+% contributors:end
 
 :::{admonition} Learning Objectives
 :class: objectives
@@ -171,8 +171,7 @@ DelphesPythia8EvtGen_EDM4HEP_k4Interface -h
 ```
 
 :::{admonition} `DelphesPythia8EvtGen_EDM4HEP_k4Interface` CLI arguments
-:class: callout toggle
-
+:class: callout dropdown
 The `DelphesPythia8EvtGen_EDM4HEP_k4Interface` takes the following CLI
 arguments.
 

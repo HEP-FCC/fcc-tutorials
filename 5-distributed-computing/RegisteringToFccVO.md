@@ -1,12 +1,12 @@
 # Getting started with FCC distributed computing
 
-<!-- contributors:start -->
+% contributors:start
 :::{admonition} Page contributors
 :class: callout dropdown
 
 Gerardo Ganis, Juraj Smiesko, Brieuc Francois
 :::
-<!-- contributors:end -->
+% contributors:end
 
 
 For more detailed documentation how user's can use the distributed resources
