@@ -99,7 +99,7 @@ k4run --dry-run pythia.py
 ```
 with expected output
 ```
-[k4run - INFO] k4run.main: --> Pythia8 --> HepMCToEDMConverter --> StableParticles --> out
+[k4run - INFO] k4run.main: --> eventHeaderCreator --> Pythia8 --> HepMCToEDMConverter --> StableParticles
 [...]
 ```
 For example, to generate 500 $e^{+}e^{-} \rightarrow \mu^{+}\mu^{-}$ at
@@ -109,7 +109,7 @@ wget https://raw.githubusercontent.com/HEP-FCC/FCC-config/main/FCCee/Generator/P
 ```
 and run
 ```bash
-k4run pythia.py -n 500 --out.filename p8_mumu_500.e4h.root --Pythia8.PythiaInterface.pythiacard p8_ee_Zmumu_ecm91.cmd
+k4run pythia.py -n 500 --IOSvc.Output p8_mumu_500.e4h.root --Pythia8.PythiaInterface.pythiacard p8_ee_Zmumu_ecm91.cmd
 ```
 
 
@@ -297,7 +297,7 @@ KKMCee -f B -e 91.2 -n 1000 -o kkbb_1000.hepmc
 
 :::{admonition} Nota Bene
 :class: callout
-Note that, due to a mangling issue internal to KKMCee, the channel numbering for decays channel with pions is not the one shown by the help function. The numbering follows the relative order found in the file pro77.output produced by a KKMMee run. In particular, the single pion channel is numbered 159.  
+Note that, due to a mangling issue internal to KKMCee, the channel numbering for decays channel with pions is not the one shown by the help function. The numbering follows the relative order found in the file pro77.output produced by a KKMCee run. In particular, the single pion channel is numbered 159.  
 A next version will address this issue.
 :::
 
@@ -532,7 +532,7 @@ Note that the BES (Beam Energy Spread) options are only available in version 4.3
 A configuration example file for taus is available under at
 
 ```bash
-ls `dirname $( which KKMCee )`/../share/KKMCee/kkmc-tauola.input
+ls $(dirname $(which KKMCee))/../share/KKMCee/KKMCee-Tauola.input
 ```
 
 :::{admonition} Dimuon example
@@ -794,7 +794,7 @@ Now: how will we run it? (hint: check specific section)
 :class: solution toggle
 
 ```bash
-k4run config/pythia.py -n 10000 --out.filename gen/p8_tautau_ecm91/events_1.root --Pythia8.PythiaInterface.pythiacard cards/p8_ee_Ztautau_mumu_ecm91.cmd
+k4run config/pythia.py -n 10000 --IOSvc.Output gen/p8_tautau_ecm91/events_1.root --Pythia8.PythiaInterface.pythiacard cards/p8_ee_Ztautau_mumu_ecm91.cmd
 ```
 
 :::
@@ -878,7 +878,7 @@ As steering we will use the file `pythia.py`.
 
 ```bash
 cd whizard
-k4run ../config/pythia.py -n 10000 --out.filename ../gen/wz_tautau_ecm91/events_1.root --Pythia8.PythiaInterface.pythiacard ../cards/p8_lhereader.cmd | tee wz_ee_Ztautau_mumu_ecm91.log
+k4run ../config/pythia.py -n 10000 --IOSvc.Output ../gen/wz_tautau_ecm91/events_1.root --Pythia8.PythiaInterface.pythiacard ../cards/p8_lhereader.cmd | tee wz_ee_Ztautau_mumu_ecm91.log
 ```
 :::
 
